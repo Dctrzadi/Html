@@ -1,0 +1,9 @@
+<!ELEMENT students (student+)>
+
+<!ELEMENT student (register_number, name, mobile_number, dob, email)>
+
+<!ELEMENT register_number (#PCDATA)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT mobile_number (#PCDATA)>
+<!ELEMENT dob (#PCDATA)>
+<!ELEMENT email (#PCDATA)>

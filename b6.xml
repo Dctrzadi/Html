@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE students SYSTEM "student.dtd">
+
+<students>
+    <student>
+        <register_number>1001</register_number>
+        <name>John Doe</name>
+        <mobile_number>9876543210</mobile_number>
+        <dob>2002-05-14</dob>
+        <email>john@example.com</email>
+    </student>
+</students>

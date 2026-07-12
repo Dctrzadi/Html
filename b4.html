@@ -1,0 +1,64 @@
+<!--Write a Program to retrieve data from a text file and display it using AJAX-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Data Retrieval</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .data-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .data-container h2 {
+            margin-bottom: 20px;
+        }
+        .data-container button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .data-display {
+            margin-top: 20px;
+            white-space: pre-wrap; /* Preserve whitespace and line breaks */
+        }
+    </style>
+</head>
+<body>
+    <div class="data-container">
+        <h2>Retrieve Data from Text File</h2>
+        <button onclick="fetchData()">Fetch Data</button>
+        <div id="dataDisplay" class="data-display"></div>
+    </div>
+
+    <script>
+        function fetchData() {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'data.txt', true); // Replace 'data.txt' with your actual file path
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        document.getElementById('dataDisplay').textContent = xhr.responseText;
+                    } else {
+                        document.getElementById('dataDisplay').textContent = 'Error fetching data.';
+                    }
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

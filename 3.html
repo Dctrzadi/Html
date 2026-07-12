@@ -1,0 +1,98 @@
+<!--Create a webpage for I.M.S. Noida using Frame with rows and columns where you will have a header frame, left frame,right frame and status bar frame.On clicking in the left frame,information should be dislayed in the right frame 
+speration each frames with borders-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>I.M.S. Noida</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+        }
+        .container {
+            display:flex;
+            border: 5px solid #ccc; 
+        }
+        .left-frame {
+            width: 20%;
+            background-color: #f0f0f0;
+            padding: 20px;
+            border: 5px solid #ccc;
+        }
+        .right-frame {
+            width: 80%;
+            padding: 20px;
+            border: 5px solid #ccc;
+            text-align:center;
+        }
+        .bottom-frame {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .status-bar {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 5px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            border: 1px solid #ccc;
+        }
+        a {
+            display: block;
+            margin-bottom: 10px;
+            color: #007BFF;
+            text-decoration:aqua;
+            border: 20px solid #ccc;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Welcome to I.M.S. Noida</h1>
+    </div>
+    <div class="container">
+        <div class="left-frame">
+            <a href="#" onclick="showInfo('departments')">Departments</a>
+            <a href="#" onclick="showInfo('courses')">Courses Offered</a>
+            <a href="#" onclick="showInfo('faculty')">Faculty</a>
+            <a href="#" onclick="showInfo('library')">Library</a>
+        </div>
+        <div class="right-frame" id="info">
+        <p><h1>Select an option from the left to see details here.</h1></p>
+        </div>
+    </div>
+    <div class="bottom-frame">
+        <img src="https://www.imsnoida.com/assets/img/logo-og-image.jpg" alt="IMS Noida logo" width="200" height="100" border="5px">
+    </div>
+    <div class="status-bar">
+        &copy; 2024 I.M.S. Noida. All rights reserved.
+    </div>
+
+    <script>
+        function showInfo(section) {
+            const info = document.getElementById('info');
+            if (section === 'departments') {
+                info.innerHTML = '<h2>Departments</h2><ul><li>Computer Science</li><li>Business Administration</li><li>LAW</li><li>Fashion Designing</li></ul>';
+            } else if (section === 'courses') {
+                info.innerHTML = '<h2>Courses Offered</h2><ul><li>Bachelor of Computer Applications (BCA)</li><li>Bachelor of Business Administration (BBA)</li><li>Bachelor of Arts and Laws (BA LLB)</li><li>Bachelor of Commerce and Laws (BCOM LLB)</li><li>Bachelor of Fashion Designing (B.F.D)</li></ul>';
+            } else if (section === 'faculty') {
+                info.innerHTML = '<h2>Faculty</h2><ul><li>Dr. A. Kumar - Head of Computer Science Department</li><li>Prof. S. Sharma - Head of Business Administration Department</li><li>Dr. R. Verma - Head of LAW Department</li><li>Prof. M. Singh - Head of Humanities Department</li><li>Dr. P. Gupta - Head of Fashion Designing Department</li></ul>';
+            } else if (section === 'library') {
+                info.innerHTML = '<h2>Library</h2><p>The I.M.S. Noida library offers a vast collection of books, journals, and digital resources to support the academic needs of our students and faculty.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
